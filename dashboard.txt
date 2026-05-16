@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>PT. GALANGAN SUMBERREJEKI - CORPORATE DASHBOARD</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f0f4f8;
+            padding: 16px;
+            min-height: 100vh;
+        }
+        /* Container */
+        .dashboard {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #1a2c3e 0%, #2c4c6e 100%);
+            border-radius: 24px;
+            padding: 20px;
+            margin-bottom: 16px;
+            color: white;
+        }
+        .header h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .header p {
+            font-size: 0.7rem;
+            opacity: 0.8;
+        }
+        .header-badge {
+            background: rgba(255,255,255,0.2);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.65rem;
+            display: inline-block;
+            margin-top: 10px;
+        }
+        /* Stat Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .stat-card {
+            background: white;
+            border-radius: 20px;
+            padding: 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .stat-card .label {
+            font-size: 0.7rem;
+            color: #6c89a3;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+        .stat-card .value {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #1a2c3e;
+            margin-top: 4px;
+        }
+        .stat-card .trend {
+            font-size: 0.6rem;
+            margin-top: 4px;
+        }
+        .trend-up { color: #27ae60; }
+        .trend-down { color: #e74c3c; }
+        
+        /* Section Header */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin: 20px 0 12px 0;
+        }
+        .section-header h2 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #1a2c3e;
+        }
+        .section-header a {
+            font-size: 0.65rem;
+            color: #2c7da0;
+            text-decoration: none;
+        }
+        
+        /* List Items */
+        .list-item {
+            background: white;
+            border-radius: 16px;
+            padding: 14px;
+            margin-bottom: 8px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .list-item-left {
+            flex: 1;
+        }
+        .list-item-title {
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: #1a2c3e;
+        }
+        .list-item-sub {
+            font-size: 0.65rem;
+            color: #6c89a3;
+            margin-top: 4px;
+        }
+        .list-item-right {
+            text-align: right;
+        }
+        .badge {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.6rem;
+            font-weight: 600;
+        }
+        .badge-high { background: #ffe7e7; color: #b91c1c; }
+        .badge-medium { background: #fff0db; color: #b45f06; }
+        .badge-low { background: #e6f4ea; color: #2e6b3e; }
+        .badge-progress { background: #e3f2fd; color: #0a5e8a; }
+        .badge-closed { background: #eef2f6; color: #2c3e50; }
+        .badge-target { background: #fff0db; color: #b45309; }
+        .badge-bid { background: #d4f1f9; color: #0e6b8a; }
+        
+        /* Progress Bar */
+        .progress-section {
+            background: white;
+            border-radius: 20px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+        .progress-item {
+            margin-bottom: 12px;
+        }
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.7rem;
+            margin-bottom: 4px;
+        }
+        .progress-bar {
+            background: #e2e8f0;
+            border-radius: 10px;
+            height: 8px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            background: #2c7da0;
+            border-radius: 10px;
+            height: 100%;
+            width: 0%;
+        }
+        
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+        }
+        .tab {
+            background: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            color: #6c89a3;
+        }
+        .tab.active {
+            background: #2c7da0;
+            color: white;
+        }
+        
+        /* Content Panels */
+        .panel {
+            display: none;
+        }
+        .panel.active {
+            display: block;
+        }
+        
+        /* Timeline */
+        .timeline-item {
+            background: white;
+            border-radius: 16px;
+            padding: 12px;
+            margin-bottom: 8px;
+            border-left: 3px solid #2c7da0;
+        }
+        .timeline-date {
+            font-size: 0.6rem;
+            color: #6c89a3;
+        }
+        .timeline-title {
+            font-weight: 600;
+            font-size: 0.8rem;
+            margin: 4px 0;
+        }
+        
+        /* Status Grid */
+        .status-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+        .status-chip {
+            background: white;
+            border-radius: 16px;
+            padding: 12px;
+            text-align: center;
+        }
+        .status-chip .count {
+            font-size: 1.3rem;
+            font-weight: 800;
+        }
+        .status-chip .name {
+            font-size: 0.6rem;
+            color: #6c89a3;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            font-size: 0.6rem;
+            color: #6c89a3;
+            margin-top: 24px;
+            padding: 16px;
+        }
+        
+        /* Refresh Button */
+        .refresh-btn {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            padding: 6px 12px;
+            border-radius: 20px;
+            color: white;
+            font-size: 0.6rem;
+            cursor: pointer;
+        }
+        
+        /* Empty State */
+        .empty-state {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+            color: #8ba0b5;
+            font-size: 0.7rem;
+        }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <!-- HEADER -->
+    <div class="header">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <h1>PT. GALANGAN<br>SUMBERREJEKI</h1>
+                <p>Vendor Terdaftar PLTU Tanjung Jati B</p>
+                <div class="header-badge">⭐ VENDOR PREMIER ⭐</div>
+            </div>
+            <button class="refresh-btn" id="refreshBtn">⟳ REFRESH</button>
+        </div>
+    </div>
+    
+    <!-- STATISTIK UTAMA -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="label">AKTIF</div>
+            <div class="value" id="totalActive">0</div>
+            <div class="trend trend-up">↑ Proyek Berjalan</div>
+        </div>
+        <div class="stat-card">
+            <div class="label">TARGET</div>
+            <div class="value" id="totalTarget">0</div>
+            <div class="trend">Menunggu</div>
+        </div>
+        <div class="stat-card">
+            <div class="label">SELESAI</div>
+            <div class="value" id="totalClosed">0</div>
+            <div class="trend trend-up">✓ Tercapai</div>
+        </div>
+        <div class="stat-card">
+            <div class="label">TOTAL PROYEK</div>
+            <div class="value" id="totalAll">0</div>
+            <div class="trend">2024-2026</div>
+        </div>
+    </div>
+    
+    <!-- PROGRESS PLTU TANJUNG JATI B -->
+    <div class="progress-section">
+        <div style="font-size: 0.75rem; font-weight: 600; margin-bottom: 12px;">⚡ PROGRESS PLTU TANJUNG JATI B</div>
+        <div class="progress-item">
+            <div class="progress-label">
+                <span>U2 ME 2026 (Major Overhaul)</span>
+                <span id="progressU2">0%</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" id="progressU2Bar" style="width:0%"></div></div>
+        </div>
+        <div class="progress-item">
+            <div class="progress-label">
+                <span>CCCW Line System</span>
+                <span id="progressCCCW">0%</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" id="progressCCCWBar" style="width:0%"></div></div>
+        </div>
+        <div class="progress-item">
+            <div class="progress-label">
+                <span>Boiler & Pulverizer</span>
+                <span id="progressBoiler">0%</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" id="progressBoilerBar" style="width:0%"></div></div>
+        </div>
+        <div class="progress-item">
+            <div class="progress-label">
+                <span>Scaffolding & Structure</span>
+                <span id="progressScaff">0%</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" id="progressScaffBar" style="width:0%"></div></div>
+        </div>
+    </div>
+    
+    <!-- TABS NAVIGASI -->
+    <div class="tabs">
+        <button class="tab active" data-tab="issues">📋 ISSUE</button>
+        <button class="tab" data-tab="tenders">📄 TENDER</button>
+        <button class="tab" data-tab="timeline">📅 TIMELINE</button>
+        <button class="tab" data-tab="team">👥 TEAM</button>
+    </div>
+    
+    <!-- PANEL ISSUE -->
+    <div id="panel-issues" class="panel active">
+        <div class="section-header">
+            <h2>📋 ISSUE TERBARU</h2>
+            <a href="#" onclick="alert('Buka aplikasi Issue Tracker'); return false;">Lihat semua →</a>
+        </div>
+        <div id="recentIssues"></div>
+        
+        <div class="section-header" style="margin-top: 16px;">
+            <h2>🏷️ STATUS PEKERJAAN</h2>
+        </div>
+        <div class="status-grid">
+            <div class="status-chip"><div class="count" id="statusProgress">0</div><div class="name">IN PROGRESS</div></div>
+            <div class="status-chip"><div class="count" id="statusBid">0</div><div class="name">BID SUBMIT</div></div>
+            <div class="status-chip"><div class="count" id="statusTarget">0</div><div class="name">TARGET</div></div>
+            <div class="status-chip"><div class="count" id="statusLose">0</div><div class="name">LOSE</div></div>
+            <div class="status-chip"><div class="count" id="statusCancel">0</div><div class="name">CANCEL</div></div>
+            <div class="status-chip"><div class="count" id="statusClosed">0</div><div class="name">CLOSED</div></div>
+        </div>
+    </div>
+    
+    <!-- PANEL TENDER -->
+    <div id="panel-tenders" class="panel">
+        <div class="section-header">
+            <h2>📄 TENDER AKTIF</h2>
+        </div>
+        <div id="activeTenders"></div>
+        
+        <div class="section-header" style="margin-top: 16px;">
+            <h2>🏆 TENDER MENANG</h2>
+        </div>
+        <div id="wonTenders"></div>
+    </div>
+    
+    <!-- PANEL TIMELINE -->
+    <div id="panel-timeline" class="panel">
+        <div class="section-header">
+            <h2>📅 JADWAL PROYEK</h2>
+        </div>
+        <div id="timelineList"></div>
+    </div>
+    
+    <!-- PANEL TEAM -->
+    <div id="panel-team" class="panel">
+        <div class="section-header">
+            <h2>👥 TIM KERJA</h2>
+        </div>
+        <div id="teamList"></div>
+        
+        <div class="section-header" style="margin-top: 16px;">
+            <h2>🏢 MITRA & KLIENT</h2>
+        </div>
+        <div id="partnersList"></div>
+    </div>
+    
+    <div class="footer">
+        🔄 Data diperbarui otomatis | 📱 Mobile Friendly | PT. Galangan Sumberrejeki - Vendor PLTU Tanjung Jati B
+    </div>
+</div>
+
+<script>
+    // DATA PERUSAHAAN (Sama dengan Issue Tracker sebelumnya)
+    let companyData = {
+        // Issue / Pekerjaan
+        issues: [
+            { id: "PR-31016", title: "U2 TRAVELING SCREEN A & B OVERHAUL", priority: "High", status: "In progress", dueDate: "2026-01-14", company: "PT.TJB", type: "ROE", tags: "Bid submit" },
+            { id: "PR-31023", title: "U2 EXPANSION JOINT CONDENSER SERVICE", priority: "High", status: "In progress", dueDate: "2026-01-16", company: "PT.TJB", type: "RFQ", tags: "Bid submit" },
+            { id: "PR-31027", title: "U2 CCCW LINE SYSTEM WORK", priority: "High", status: "In progress", dueDate: "2026-01-17", company: "PT.TJB", type: "", tags: "Target" },
+            { id: "PR-31040", title: "RENTAL SCAFFOLD MATERIAL", priority: "Medium", status: "Closed", dueDate: "2026-01-19", company: "PT.TJB", type: "", tags: "Lose" },
+            { id: "PR-31015", title: "MCC INSPECTION & PART REPLACEMENT", priority: "High", status: "In progress", dueDate: "2026-02-02", company: "PT.TJB", type: "Epic", tags: "Target" },
+            { id: "KPJB-NR-2026-0004", title: "LTSA HEAVY EQUIPMENT OPERATION 2026-2028", priority: "High", status: "Closed", dueDate: "", company: "PT.KPJB", type: "RFQ", tags: "Lose" },
+            { id: "PR-31130", title: "U2 BOILER - PULVERIZER PIPE REPLACEMENT", priority: "High", status: "In progress", dueDate: "2026-02-04", company: "PT.TJB", type: "", tags: "Target" },
+            { id: "PR-31131", title: "U2 BOILER - SSCC CASING REPLACEMENT", priority: "High", status: "Closed", dueDate: "2026-02-06", company: "PT.TJB", type: "", tags: "Goal" },
+            { id: "KPJB-NR-2026-0060", title: "Civil Maintenance Services 2026-2028", priority: "Medium", status: "Closed", dueDate: "2026-04-14", company: "PT.KPJB", type: "RFQ", tags: "Tender" },
+            { id: "PR-31233", title: "U2 OVERHAUL PULVERIZER 2B & 2D", priority: "Medium", status: "In progress", dueDate: "2026-04-14", company: "PT.KPJB", type: "", tags: "In progress" }
+        ],
+        // Team Members
+        team: [
+            { name: "Bambang Purnomo", role: "Project Manager", division: "Mechanical", status: "active" },
+            { name: "Muhammad Anugrah", role: "Site Coordinator", division: "Maintenance", status: "active" },
+            { name: "Ulfa Nikmatul Lutfiana", role: "Procurement Lead", division: "Tender", status: "active" },
+            { name: "Endhy Suparman", role: "Engineer", division: "Mechanical", status: "active" },
+            { name: "Lilik Handono", role: "Supervisor", division: "Mechanical", status: "active" },
+            { name: "Muchamad Rozaki", role: "Engineer", division: "Electrical", status: "active" }
+        ],
+        // Partners / Clients
+        partners: [
+            { name: "PT. TJB (PLTU Tanjung Jati B)", type: "Main Client", location: "Jepara, Jawa Tengah" },
+            { name: "PT. KPJB (PLTU Tanjung Jati B Unit 3&4)", type: "Client", location: "Jepara, Jawa Tengah" },
+            { name: "PT. BJS", type: "Subkontraktor", location: "Jepara" }
+        ]
+    };
+    
+    // Simulasi data timeline
+    const timelineData = [
+        { date: "2026-01-07", title: "PR-31016 Dibuka - U2 Traveling Screen Overhaul", type: "issue" },
+        { date: "2026-01-09", title: "PR-31023 & PR-31027 - Bid submitted", type: "tender" },
+        { date: "2026-01-12", title: "Rental Scaffold - Lose", type: "status" },
+        { date: "2026-01-14", title: "Due Date Traveling Screen Overhaul", type: "deadline" },
+        { date: "2026-01-26", title: "MCC Inspection - Target Ditetapkan", type: "target" },
+        { date: "2026-01-28", title: "Boiler Pulverizer Pipe - Target", type: "target" },
+        { date: "2026-02-02", title: "MCC Inspection Due Date", type: "deadline" },
+        { date: "2026-02-04", title: "Boiler Pulverizer Pipe Due Date", type: "deadline" }
+    ];
+    
+    // Fungsi untuk update semua statistik
+    function updateDashboard() {
+        const issues = companyData.issues;
+        
+        // Statistik
+        const activeCount = issues.filter(i => i.status === "In progress").length;
+        const targetCount = issues.filter(i => i.tags === "Target" || i.tags === "Bid submit").length;
+        const closedCount = issues.filter(i => i.status === "Closed").length;
+        const totalCount = issues.length;
+        
+        document.getElementById("totalActive").innerText = activeCount;
+        document.getElementById("totalTarget").innerText = targetCount;
+        document.getElementById("totalClosed").innerText = closedCount;
+        document.getElementById("totalAll").innerText = totalCount;
+        
+        // Status breakdown
+        const statusProgress = issues.filter(i => i.status === "In progress").length;
+        const statusBid = issues.filter(i => i.tags === "Bid submit").length;
+        const statusTarget = issues.filter(i => i.tags === "Target").length;
+        const statusLose = issues.filter(i => i.tags === "Lose").length;
+        const statusCancel = issues.filter(i => i.tags === "Cancel").length;
+        const statusClosed = issues.filter(i => i.status === "Closed").length;
+        
+        document.getElementById("statusProgress").innerText = statusProgress;
+        document.getElementById("statusBid").innerText = statusBid;
+        document.getElementById("statusTarget").innerText = statusTarget;
+        document.getElementById("statusLose").innerText = statusLose;
+        document.getElementById("statusCancel").innerText = statusCancel;
+        document.getElementById("statusClosed").innerText = statusClosed;
+        
+        // Progress PLTU
+        const u2Issues = issues.filter(i => i.title.includes("U2") && i.status === "In progress");
+        const u2Progress = Math.round((u2Issues.length / (issues.filter(i => i.title.includes("U2")).length || 1)) * 100);
+        document.getElementById("progressU2").innerText = u2Progress + "%";
+        document.getElementById("progressU2Bar").style.width = u2Progress + "%";
+        
+        const cccwIssues = issues.filter(i => i.title.includes("CCCW") && i.status === "In progress");
+        const cccwProgress = cccwIssues.length > 0 ? 50 : 0;
+        document.getElementById("progressCCCW").innerText = cccwProgress + "%";
+        document.getElementById("progressCCCWBar").style.width = cccwProgress + "%";
+        
+        const boilerIssues = issues.filter(i => (i.title.includes("BOILER") || i.title.includes("Pulverizer")) && i.status === "In progress");
+        const boilerProgress = Math.round((boilerIssues.length / (issues.filter(i => i.title.includes("BOILER") || i.title.includes("Pulverizer")).length || 1)) * 100);
+        document.getElementById("progressBoiler").innerText = boilerProgress + "%";
+        document.getElementById("progressBoilerBar").style.width = boilerProgress + "%";
+        
+        const scaffIssues = issues.filter(i => i.title.includes("SCAFFOLD") && i.status === "In progress");
+        const scaffProgress = scaffIssues.length > 0 ? 30 : 0;
+        document.getElementById("progressScaff").innerText = scaffProgress + "%";
+        document.getElementById("progressScaffBar").style.width = scaffProgress + "%";
+        
+        // Recent Issues
+        const recentIssues = issues.slice(0, 5);
+        const recentHtml = recentIssues.map(issue => {
+            const priorityClass = issue.priority === "High" ? "badge-high" : (issue.priority === "Medium" ? "badge-medium" : "badge-low");
+            const statusClass = issue.status === "In progress" ? "badge-progress" : "badge-closed";
+            return `
+                <div class="list-item">
+                    <div class="list-item-left">
+                        <div class="list-item-title">${issue.title}</div>
+                        <div class="list-item-sub">${issue.id} | Due: ${issue.dueDate || '-'} | ${issue.company}</div>
+                    </div>
+                    <div class="list-item-right">
+                        <div class="badge ${priorityClass}">${issue.priority}</div>
+                        <div class="badge ${statusClass}" style="margin-top:4px;">${issue.status}</div>
+                    </div>
+                </div>
+            `;
+        }).join('');
+        document.getElementById("recentIssues").innerHTML = recentIssues.length ? recentIssues : '<div class="empty-state">Belum ada issue</div>';
+        
+        // Active Tenders (Bid submit)
+        const activeTenders = issues.filter(i => i.tags === "Bid submit");
+        const activeTendersHtml = activeTenders.map(tender => `
+            <div class="list-item">
+                <div class="list-item-left">
+                    <div class="list-item-title">${tender.title}</div>
+                    <div class="list-item-sub">${tender.id} | ${tender.company} | Due: ${tender.dueDate || '-'}</div>
+                </div>
+                <div class="list-item-right">
+                    <div class="badge badge-bid">BID SUBMIT</div>
+                </div>
+            </div>
+        `).join('');
+        document.getElementById("activeTenders").innerHTML = activeTenders.length ? activeTendersHtml : '<div class="empty-state">Tidak ada tender aktif</div>';
+        
+        // Won Tenders (Goal/Selesai)
+        const wonTenders = issues.filter(i => i.tags === "Goal" || (i.status === "Closed" && i.tags !== "Lose"));
+        const wonTendersHtml = wonTenders.map(tender => `
+            <div class="list-item">
+                <div class="list-item-left">
+                    <div class="list-item-title">✓ ${tender.title}</div>
+                    <div class="list-item-sub">${tender.id} | ${tender.company}</div>
+                </div>
+                <div class="list-item-right">
+                    <div class="badge badge-closed">SELESAI</div>
+                </div>
+            </div>
+        `).join('');
+        document.getElementById("wonTenders").innerHTML = wonTenders.length ? wonTendersHtml : '<div class="empty-state">Belum ada tender menang</div>';
+        
+        // Timeline
+        const timelineHtml = timelineData.sort((a,b) => new Date(b.date) - new Date(a.date)).slice(0, 8).map(item => `
+            <div class="timeline-item">
+                <div class="timeline-date">📅 ${item.date}</div>
+                <div class="timeline-title">${item.title}</div>
+            </div>
+        `).join('');
+        document.getElementById("timelineList").innerHTML = timelineHtml;
+        
+        // Team List
+        const teamHtml = companyData.team.map(member => `
+            <div class="list-item">
+                <div class="list-item-left">
+                    <div class="list-item-title">${member.name}</div>
+                    <div class="list-item-sub">${member.role} | ${member.division}</div>
+                </div>
+                <div class="list-item-right">
+                    <div class="badge badge-progress">ACTIVE</div>
+                </div>
+            </div>
+        `).join('');
+        document.getElementById("teamList").innerHTML = teamHtml;
+        
+        // Partners List
+        const partnersHtml = companyData.partners.map(partner => `
+            <div class="list-item">
+                <div class="list-item-left">
+                    <div class="list-item-title">${partner.name}</div>
+                    <div class="list-item-sub">${partner.type} | ${partner.location}</div>
+                </div>
+            </div>
+        `).join('');
+        document.getElementById("partnersList").innerHTML = partnersHtml;
+    }
+    
+    // Tab Switching
+    document.querySelectorAll('.tab').forEach(tab => {
+        tab.addEventListener('click', function() {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            this.classList.add('active');
+            
+            const tabId = this.getAttribute('data-tab');
+            document.querySelectorAll('.panel').forEach(panel => panel.classList.remove('active'));
+            document.getElementById(`panel-${tabId}`).classList.add('active');
+        });
+    });
+    
+    // Refresh Data
+    document.getElementById('refreshBtn').addEventListener('click', () => {
+        updateDashboard();
+        // Animasi refresh
+        const btn = document.getElementById('refreshBtn');
+        btn.innerHTML = '⟳ REFRESHING...';
+        setTimeout(() => btn.innerHTML = '⟳ REFRESH', 800);
+    });
+    
+    // Initialize
+    updateDashboard();
+    
+    // Auto refresh setiap 30 detik (opsional)
+    setInterval(() => {
+        updateDashboard();
+    }, 30000);
+</script>
+</body>
+</html>
